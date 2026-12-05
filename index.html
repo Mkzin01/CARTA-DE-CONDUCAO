@@ -598,6 +598,16 @@ img.mini-book{width:66px;height:auto;padding:0;border-radius:2px 6px 6px 2px}
   .step{flex:0 0 80%;max-width:340px;scroll-snap-align:center}
   .slider-dots{display:flex}
 }
+
+/* ---------- Etiquetas do topo (menores) + vendas ---------- */
+.hero__chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-bottom:10px}
+.hero__chips .hero__chip{margin:0;font-size:.72rem;padding:5px 11px;gap:6px}
+.hero__chips .hero__chip .ico{width:14px;height:14px}
+.hero__chip--sales{background:rgba(22,180,85,.16);border-color:rgba(91,227,142,.45);color:#C9F7DA}
+.live-dot{position:relative;width:7px;height:7px;border-radius:50%;background:#5BE38E;flex:none}
+.live-dot::after{content:"";position:absolute;inset:0;border-radius:50%;background:#5BE38E;animation:livePing 1.8s ease-out infinite}
+@keyframes livePing{0%{transform:scale(1);opacity:.8}100%{transform:scale(3);opacity:0}}
+@media (min-width:920px){.hero__chips{justify-content:flex-start;margin-bottom:18px}.hero__chips .hero__chip{font-size:.82rem;padding:6px 13px}}
 </style>
 </head>
 <body class="no-js">
@@ -663,7 +673,11 @@ img.mini-book{width:66px;height:auto;padding:0;border-radius:2px 6px 6px 2px}
   </svg>
   <div class="container hero__grid">
     <div class="hero__head">
-      <div class="hero__chip reveal"><svg class="ico"><use href="#i-clock"/></svg> Sessões de 15 min · Carro + Mota</div>
+      <div class="hero__chips reveal">
+        <span class="hero__chip"><svg class="ico"><use href="#i-clock"/></svg>15 min · Carro + Mota</span>
+        <!-- NÚMERO DE VENDAS: atualiza todos os meses e usa só o número real -->
+        <span class="hero__chip hero__chip--sales"><i class="live-dot"></i>+80 vendas este mês</span>
+      </div>
       <h1 class="reveal reveal-d1">Passa no código e na condução <em>à primeira</em>.</h1>
       <p class="lead reveal reveal-d2">Ensina, testa e corrige até ao dia do exame.</p>
     </div>
