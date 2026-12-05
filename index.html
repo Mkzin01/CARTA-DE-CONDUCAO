@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Carta à Primeira — Passa no código e na condução à primeira</title>
-<meta name="description" content="O método para passar no código e na condução sem chumbar, a estudar 15 minutos por dia. Ebook de ~125 páginas, carta B + bónus mota (A1, A2, A). Garantia de 7 dias.">
+<meta name="description" content="O método para passar no código e na condução sem chumbar, em sessões de 15 minutos. Ebook de ~125 páginas, carta B + bónus mota (A1, A2, A). Garantia de 7 dias.">
 <meta name="theme-color" content="#0B2E73">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_PT">
 <meta property="og:title" content="Carta à Primeira — o método para passar no código e na condução sem chumbar">
-<meta property="og:description" content="15 minutos por dia. Quiz em cada capítulo, simulado final de 30 perguntas e plano de 14 dias. Garantia de 7 dias.">
+<meta property="og:description" content="Sessões de 15 minutos. Quiz em cada capítulo, simulado final de 30 perguntas e plano de 14 dias. Garantia de 7 dias.">
 <meta property="og:image" content="[IMAGEM_PARTILHA_1200x630]">
 <meta property="og:url" content="[URL_DA_PAGINA]">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230B2E73'/%3E%3Cpath d='M16 5 4 26h24z' fill='%23FFC72C'/%3E%3Cpath d='M16 13v6M16 22v.5' stroke='%230B2E73' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%231747B5'/%3E%3Cpath d='M10 21.5l6.5 6.5L30 13' fill='none' stroke='%23FFC72C' stroke-width='6.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 
 <!-- ================= META PIXEL =================
      Troca [PIXEL_ID] pelo ID do teu Pixel. Enquanto tiver [ ], o pixel não carrega. -->
@@ -138,40 +138,43 @@ p{margin:0 0 1em}
   .price-inline{justify-content:flex-start}
   .trust{grid-template-columns:repeat(4,1fr)}
 }
-.hero__visual{position:relative;display:grid;place-items:center;min-height:420px}
-@media (min-width:920px){.hero__visual{min-height:520px}}
-.hero__sign{position:absolute;width:74px;height:74px;opacity:.95;filter:drop-shadow(0 10px 18px rgba(11,46,115,.25))}
-.hero__sign--a{top:4%;left:6%;animation:float 6s ease-in-out infinite}
-.hero__sign--b{bottom:10%;right:4%;animation:float 7s ease-in-out infinite reverse}
-.sticker{position:absolute;z-index:3;background:#fff;border-radius:14px;padding:10px 14px;box-shadow:var(--shadow-lg);font-weight:800;color:var(--ink);font-size:.86rem;display:flex;align-items:center;gap:8px;line-height:1.2}
-.sticker .ico{color:var(--blue-600)}
-.sticker--1{top:12%;right:2%;animation:float 5s ease-in-out infinite}
-.sticker--2{bottom:14%;left:0;animation:float 6s ease-in-out infinite .6s}
-.sticker b{color:var(--blue-600)}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
 
-/* ---------- Mockup 3D do ebook ---------- */
-.book-stage{perspective:1400px;position:relative;z-index:2}
-.book{--w:250px;--h:350px;--t:34px;width:var(--w);height:var(--h);position:relative;transform-style:preserve-3d;transform:rotateY(-28deg) rotateX(6deg);transition:transform .6s cubic-bezier(.2,.7,.2,1);animation:bookIn 1.2s cubic-bezier(.2,.7,.2,1) both}
-.book-stage:hover .book{transform:rotateY(-12deg) rotateX(3deg)}
-@keyframes bookIn{from{transform:rotateY(-70deg) rotateX(12deg) translateY(30px);opacity:0}}
-@media (min-width:920px){.book{--w:300px;--h:420px;--t:40px}}
+/* ---------- Mockup do ebook (capa real + páginas + telemóvel) ---------- */
+.hero__visual{position:relative;display:grid;place-items:center;min-height:450px;margin-top:6px}
+@media (min-width:920px){.hero__visual{min-height:580px;margin-top:0}}
+.hero__glow{position:absolute;width:440px;height:440px;max-width:110%;border-radius:50%;background:radial-gradient(circle,rgba(31,91,224,.30),rgba(255,199,44,.12) 45%,transparent 68%)}
+.fan{position:absolute;width:180px;height:auto;border-radius:6px;background:#fff;box-shadow:0 24px 40px -18px rgba(11,46,115,.5),0 0 0 1px rgba(11,46,115,.06);animation:fanIn 1.1s cubic-bezier(.2,.7,.2,1) both .15s}
+.fan--l{--r:-12deg;--x:-92px;--y:16px}
+.fan--r{--r:10deg;--x:92px;--y:-8px}
+.fan{transform:translate(var(--x),var(--y)) rotate(var(--r))}
+@keyframes fanIn{from{transform:translate(0,30px) rotate(0);opacity:0}}
+@media (min-width:920px){.fan{width:235px}.fan--l{--x:-150px;--y:24px}.fan--r{--x:150px;--y:-14px}}
+.book-stage{perspective:1600px;position:relative;z-index:2}
+.book-stage::after{content:"";position:absolute;left:8%;right:-12%;bottom:-22px;height:34px;background:radial-gradient(closest-side,rgba(7,29,77,.42),transparent);filter:blur(7px);z-index:-1}
+.book{--w:215px;--h:304px;--t:24px;width:var(--w);height:var(--h);position:relative;transform-style:preserve-3d;transform:rotateY(-24deg) rotateX(4deg);transition:transform .7s cubic-bezier(.2,.7,.2,1);animation:bookIn 1.2s cubic-bezier(.2,.7,.2,1) both}
+.hero__visual:hover .book{transform:rotateY(-10deg) rotateX(2deg)}
+@keyframes bookIn{from{transform:rotateY(-65deg) rotateX(10deg) translateY(30px);opacity:0}}
+@media (min-width:920px){.book{--w:290px;--h:410px;--t:30px}}
 .book__front,.book__back,.book__pages,.book__spine{position:absolute}
-.book__front{inset:0;transform:translateZ(calc(var(--t)/2));border-radius:3px 10px 10px 3px;overflow:hidden;background:linear-gradient(155deg,var(--blue-700) 0%,var(--blue-900) 55%,var(--blue-950) 100%);color:#fff;padding:26px 22px;display:flex;flex-direction:column;box-shadow:inset 6px 0 10px -4px rgba(0,0,0,.35)}
-.book__front::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,rgba(255,255,255,.18) 0%,rgba(255,255,255,0) 30%,rgba(255,255,255,0) 70%,rgba(255,255,255,.08) 100%);pointer-events:none}
-.book__back{inset:0;transform:translateZ(calc(var(--t)/-2)) rotateY(180deg);background:var(--blue-950);border-radius:10px 3px 3px 10px}
-.book__spine{top:0;bottom:0;left:calc(var(--t)/-2);width:var(--t);transform:rotateY(-90deg);background:linear-gradient(90deg,var(--blue-950),var(--blue-800));}
-.book__pages{top:5px;bottom:5px;left:calc(var(--w) - var(--t)/2 - 2px);width:var(--t);transform:rotateY(90deg);background:repeating-linear-gradient(90deg,#fff 0 2px,#E7EBF3 2px 3px);}
-.book-shadow{position:absolute;bottom:-34px;left:50%;width:80%;height:30px;transform:translateX(-45%);background:radial-gradient(closest-side,rgba(7,29,77,.35),transparent);filter:blur(6px);z-index:1}
-.cover__tag{align-self:flex-start;background:var(--yellow);color:var(--blue-950);font-size:.62rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase;padding:4px 9px;border-radius:5px}
-.cover__title{font-size:2.15em;font-weight:900;line-height:.95;letter-spacing:-.03em;margin:18px 0 10px;color:#fff}
-.cover__title em{font-style:normal;color:var(--yellow);display:block}
-.cover__sub{font-size:.72rem;line-height:1.35;color:#C9D7FF;max-width:92%}
-.cover__road{margin-top:auto;height:92px;position:relative;margin-left:-22px;margin-right:-22px;margin-bottom:-26px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.15))}
-.cover__road svg{position:absolute;inset:0;width:100%;height:100%}
-.cover__foot{position:absolute;bottom:12px;left:22px;right:22px;display:flex;justify-content:space-between;font-size:.6rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--blue-950);z-index:2}
-.cover__foot span{background:var(--yellow);padding:3px 7px;border-radius:4px}
-@media (min-width:920px){.book__front{font-size:1.15em}}
+.book__front{inset:0;transform:translateZ(calc(var(--t)/2));border-radius:2px 7px 7px 2px;overflow:hidden;background:#1F4FD1;box-shadow:0 30px 50px -20px rgba(7,29,77,.55)}
+.book__front img{width:100%;height:100%;object-fit:cover}
+.book__front::before{content:"";position:absolute;inset:0 auto 0 0;width:16px;z-index:1;background:linear-gradient(90deg,rgba(0,0,0,.28),rgba(255,255,255,.22) 40%,rgba(0,0,0,.08) 70%,transparent)}
+.book__front::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(118deg,rgba(255,255,255,.32) 0%,rgba(255,255,255,0) 32%,rgba(255,255,255,0) 72%,rgba(255,255,255,.1) 100%);pointer-events:none}
+.book__back{inset:0;transform:translateZ(calc(var(--t)/-2)) rotateY(180deg);background:#1740B0;border-radius:7px 2px 2px 7px}
+.book__spine{top:0;bottom:0;left:calc(var(--t)/-2);width:var(--t);transform:rotateY(-90deg);background:linear-gradient(90deg,#11338F,#1F4FD1 55%,#1843B8)}
+.book__pages{top:4px;bottom:4px;left:calc(var(--w) - var(--t)/2 - 3px);width:var(--t);transform:rotateY(90deg);background:repeating-linear-gradient(90deg,#fff 0 2px,#E4E8F1 2px 3px)}
+.phone{position:absolute;z-index:3;right:2%;bottom:0;width:112px;aspect-ratio:9/18.5;border-radius:22px;background:#0E1730;padding:5px;box-shadow:0 34px 50px -18px rgba(7,29,77,.65),inset 0 0 0 2px #2C3858;transform:rotate(7deg);animation:phoneIn 1.1s cubic-bezier(.2,.7,.2,1) both .35s}
+@keyframes phoneIn{from{transform:translateY(40px) rotate(7deg);opacity:0}}
+.phone img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:18px;display:block}
+.phone__notch{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:30px;height:7px;border-radius:8px;background:#0E1730;z-index:2}
+@media (min-width:920px){.phone{width:150px;right:-2%;bottom:4%;border-radius:28px;padding:6px}.phone img{border-radius:22px}}
+.float-badge{position:absolute;z-index:4;display:flex;align-items:center;gap:9px;background:#fff;border-radius:999px;padding:6px 14px 6px 6px;font-weight:800;font-size:.8rem;color:var(--ink);box-shadow:0 16px 30px -12px rgba(11,46,115,.4);white-space:nowrap;animation:float 6s ease-in-out infinite}
+.float-badge i{width:32px;height:32px;border-radius:50%;background:var(--yellow);color:var(--blue-950);display:grid;place-items:center;font-style:normal;font-weight:900;font-size:.78rem}
+.float-badge i .ico{width:18px;height:18px}
+.float-badge--1{top:4%;left:0}
+.float-badge--2{bottom:12%;left:0;animation-delay:1.2s}
+@media (min-width:920px){.float-badge{font-size:.88rem}.float-badge--1{top:8%;left:-4%}.float-badge--2{bottom:16%;left:-6%}}
+@keyframes float{0%,100%{translate:0 0}50%{translate:0 -8px}}
 
 /* ---------- Dores ---------- */
 .pains{display:grid;gap:14px;margin-top:34px}
@@ -483,6 +486,59 @@ input[type=range]:focus-visible{box-shadow:0 0 0 4px rgba(255,199,44,.4)}
   *,*::before,*::after{animation:none !important;transition:none !important}
   .reveal{opacity:1;transform:none}
 }
+
+/* ---------- Logo ---------- */
+.logo__mark{width:36px;height:36px;flex:none;display:block}
+.logo__txt{font-weight:900;letter-spacing:-.03em;color:var(--blue-900)}
+.logo__txt b{color:var(--blue-600);font-weight:900}
+.footer .logo__txt{color:#fff}
+.footer .logo__txt b{color:var(--yellow)}
+
+/* ---------- Hero (novo) ---------- */
+.hero__chip{display:inline-flex;align-items:center;gap:8px;background:var(--blue-900);color:#fff;border-radius:999px;padding:8px 16px;font-weight:800;font-size:.9rem;margin-bottom:18px}
+.hero__chip .ico{width:18px;height:18px;color:var(--yellow)}
+.hero__copy{text-align:center}
+.hero__copy .lead{margin-left:auto;margin-right:auto}
+.trust-line{list-style:none;padding:0;margin:22px 0 0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;font-size:.86rem;font-weight:700;color:var(--muted)}
+.trust-line li{display:flex;align-items:center;gap:6px}
+.trust-line .ico{width:18px;height:18px;color:var(--green)}
+@media (min-width:920px){.hero__copy{text-align:left}.hero__copy .lead{margin-left:0}.trust-line{justify-content:flex-start}}
+
+/* ---------- Galeria com páginas reais ---------- */
+.shot{display:block;position:relative;width:100%;padding:0;border:0;background:#fff;border-radius:8px;overflow:hidden;cursor:zoom-in;box-shadow:var(--shadow-lg),0 0 0 1px rgba(11,46,115,.06);transition:transform .3s}
+.shot:hover{transform:translateY(-6px)}
+.shot img{width:100%;height:auto}
+.shot__zoom{position:absolute;right:10px;bottom:10px;width:40px;height:40px;border-radius:50%;background:var(--blue-900);color:#fff;display:grid;place-items:center;box-shadow:0 6px 14px rgba(7,29,77,.35)}
+.shot__zoom .ico{width:20px;height:20px}
+.lightbox{border:0;padding:0;background:transparent;max-width:min(94vw,760px);max-height:94vh;overflow:visible}
+.lightbox::backdrop{background:rgba(7,29,77,.86);backdrop-filter:blur(4px)}
+.lightbox img{max-height:90vh;width:auto;max-width:100%;border-radius:8px;box-shadow:0 30px 80px rgba(0,0,0,.5);margin:0 auto}
+.lightbox__close{position:absolute;top:-14px;right:-10px;width:44px;height:44px;border-radius:50%;border:0;background:var(--yellow);color:var(--blue-950);display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+
+/* ---------- Bónus ---------- */
+.bonus__val{display:flex;align-items:center;gap:6px;color:var(--green)}
+.bonus__val .ico{width:18px;height:18px;stroke-width:2.6}
+
+/* ---------- Para a tua situação ---------- */
+.persona-grid{display:grid;gap:16px;margin-top:36px;text-align:left}
+@media (min-width:760px){.persona-grid{grid-template-columns:repeat(2,1fr)}}
+.persona{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px}
+.persona__head{display:flex;align-items:center;gap:12px}
+.persona__head h3{margin:0;font-size:1.12rem}
+.persona__icon{width:46px;height:46px;border-radius:13px;background:var(--blue-50);color:var(--blue-600);display:grid;place-items:center;flex:none}
+.persona__q{margin:0;font-style:italic;color:var(--muted);border-left:3px solid var(--yellow);padding-left:12px}
+.persona__fix{margin:0;display:flex;gap:10px;align-items:flex-start;background:var(--green-50);border-radius:12px;padding:12px 14px;color:var(--ink);font-size:.94rem;font-weight:550}
+.persona__fix .ico{color:var(--green);width:20px;height:20px;stroke-width:2.6;margin-top:2px}
+.passei{display:grid;gap:26px;align-items:center;margin-top:44px;background:var(--yellow-100);border-radius:24px;padding:26px;text-align:left}
+@media (min-width:760px){.passei{grid-template-columns:300px 1fr;padding:34px 40px;gap:40px}}
+.passei img{width:100%;height:auto;max-width:320px;margin:0 auto;border-radius:12px;transform:rotate(-2.5deg);box-shadow:0 24px 40px -18px rgba(11,46,115,.45)}
+.passei h3{font-size:1.6rem}
+.passei__share{font-weight:700;color:var(--ink);margin:0}
+
+.offer h3{color:var(--ink)}
+.hero__copy .lead{max-width:520px}
+/* ---------- Oferta ---------- */
+img.mini-book{width:66px;height:auto;padding:0;border-radius:2px 6px 6px 2px}
 </style>
 </head>
 <body class="no-js">
@@ -521,19 +577,19 @@ input[type=range]:focus-visible{box-shadow:0 0 0 4px rgba(255,199,44,.4)}
     <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
     <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></symbol>
     <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5M11 8v6M8 11h6"/></symbol>
     <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/></symbol>
   </defs>
 </svg>
 
 <!-- ================= BARRA DE PROMOÇÃO ================= -->
-<div class="promo-bar">🚦 Preço de lançamento: de <s>[PREÇO_ANTIGO] €</s> por <b>[PREÇO] €</b> · Acesso imediato</div>
+<div class="promo-bar">🚦 Preço de lançamento: de <s>47 €</s> por <b>17 €</b> · Acesso imediato</div>
 
 <!-- ================= CABEÇALHO ================= -->
 <header class="header" id="header">
   <div class="container header__in">
     <a href="#topo" class="logo" aria-label="Carta à Primeira — início">
-      <span class="logo__mark"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20z" fill="#FFC72C"/><path d="M12 10v4M12 17h.01" stroke="#0B2E73" stroke-width="2.4" stroke-linecap="round"/></svg></span>
-      Carta à Primeira
+      <svg class="logo__mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#1747B5"/><path d="M10 21.5l6.5 6.5L30 13" fill="none" stroke="#FFC72C" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 21.5l6.5 6.5L30 13" fill="none" stroke="#0B2E73" stroke-width="1.3" stroke-dasharray="2.4 2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="logo__txt">Carta <b>à Primeira</b></span>
     </a>
     <a href="[LINK_CHECKOUT]" class="btn btn-cta js-checkout">Quero o meu ebook</a>
   </div>
@@ -544,54 +600,37 @@ input[type=range]:focus-visible{box-shadow:0 0 0 4px rgba(255,199,44,.4)}
 <!-- ================= 1. HERO ================= -->
 <section class="hero">
   <div class="container hero__grid">
-    <div>
-      <div class="hero__badge reveal"><span>NOVO</span> Ebook carta B + bónus mota</div>
-      <h1 class="reveal reveal-d1">Passa no código e na condução <span class="hl">à primeira</span>, a estudar <span class="hl-blue">15 minutos por dia</span>.</h1>
-      <p class="lead reveal reveal-d2">O método simples para aprenderes a matéria, testares o que sabes e corrigires os erros antes do exame. Sem decorar às cegas. Sem gastar dinheiro a repetir.</p>
-      <ul class="hero__bullets reveal reveal-d3">
-        <li><svg class="ico"><use href="#i-check"/></svg>19 capítulos em sessões curtas de 10–15 min</li>
-        <li><svg class="ico"><use href="#i-check"/></svg>Quiz em cada capítulo + simulado final de 30 perguntas</li>
-        <li><svg class="ico"><use href="#i-check"/></svg>Plano de 14 dias (e intensivo de 7) — sabes sempre o que estudar hoje</li>
-      </ul>
-      <div class="cta-wrap reveal reveal-d4" id="hero-cta">
+    <div class="hero__copy">
+      <div class="hero__chip reveal"><svg class="ico"><use href="#i-clock"/></svg> Em sessões de 15 minutos</div>
+      <h1 class="reveal reveal-d1">Passa no código e na condução <span class="hl">à primeira</span>.</h1>
+      <p class="lead reveal reveal-d2">O ebook que te ensina, testa e corrige até estares pronto para o exame.</p>
+      <div class="cta-wrap reveal reveal-d3" id="hero-cta">
         <a href="[LINK_CHECKOUT]" class="btn btn-cta btn-lg pulse js-checkout">Quero passar à primeira <svg class="ico"><use href="#i-arrow"/></svg></a>
-        <div class="price-inline">de <s>[PREÇO_ANTIGO] €</s> por <strong>[PREÇO] €</strong></div>
+        <div class="price-inline">de <s>47 €</s> por <strong>17 €</strong></div>
       </div>
-      <div class="trust reveal">
-        <div class="trust__item"><svg class="ico"><use href="#i-shield"/></svg><div>Garantia 7 dias<small>Reembolso total</small></div></div>
-        <div class="trust__item"><svg class="ico"><use href="#i-lock"/></svg><div>Pagamento seguro<small>Via Hotmart</small></div></div>
-        <div class="trust__item"><svg class="ico"><use href="#i-card"/></svg><div>MB Way · Multibanco<small>ou cartão</small></div></div>
-        <div class="trust__item"><svg class="ico"><use href="#i-bolt"/></svg><div>Acesso imediato<small>PDF no teu email</small></div></div>
-      </div>
+      <ul class="trust-line reveal reveal-d4">
+        <li><svg class="ico"><use href="#i-shield"/></svg>Garantia 7 dias</li>
+        <li><svg class="ico"><use href="#i-lock"/></svg>Pagamento seguro</li>
+        <li><svg class="ico"><use href="#i-card"/></svg>MB Way · Multibanco · Cartão</li>
+        <li><svg class="ico"><use href="#i-bolt"/></svg>Acesso imediato</li>
+      </ul>
     </div>
 
     <div class="hero__visual" aria-hidden="true">
-      <!-- sinais decorativos -->
-      <svg class="hero__sign hero__sign--a" viewBox="0 0 100 100"><path d="M50 8 94 86H6z" fill="#fff" stroke="#E0244A" stroke-width="9" stroke-linejoin="round"/><path d="M50 40v20M50 70v1" stroke="#0E1730" stroke-width="8" stroke-linecap="round"/></svg>
-      <svg class="hero__sign hero__sign--b" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="#1F5BE0" stroke="#fff" stroke-width="5"/><path d="M30 50h40M56 36l14 14-14 14" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <div class="sticker sticker--1"><svg class="ico"><use href="#i-clock"/></svg><span><b>15 min</b><br>por dia</span></div>
-      <div class="sticker sticker--2"><svg class="ico"><use href="#i-target"/></svg><span><b>30 perguntas</b><br>simulado final</span></div>
-
-      <!-- MOCKUP 3D DO EBOOK
-           Para usar a capa real, substitui o conteúdo de .book__front por:
-           <img src="[IMAGEM_CAPA]" alt="Capa do ebook Carta à Primeira" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"> -->
+      <div class="hero__glow"></div>
+      <img class="fan fan--l" src="img/pagina-rotundas.webp" alt="" width="720" height="1018">
+      <img class="fan fan--r" src="img/pagina-sinais.webp" alt="" width="720" height="1018">
       <div class="book-stage">
         <div class="book">
           <div class="book__back"></div>
           <div class="book__spine"></div>
           <div class="book__pages"></div>
-          <div class="book__front">
-            <span class="cover__tag">Carro + Mota</span>
-            <div class="cover__title">Carta<em>à Primeira</em></div>
-            <div class="cover__sub">O método para passar no código e na condução sem chumbar</div>
-            <div class="cover__road">
-              <svg viewBox="0 0 300 100" preserveAspectRatio="none"><path d="M120 0h60l90 100H30z" fill="#26324F"/><path d="M150 4v14M150 30v18M150 62v24" stroke="#FFC72C" stroke-width="5"/></svg>
-            </div>
-            <div class="cover__foot"><span>Código</span><span>Condução</span></div>
-          </div>
+          <div class="book__front"><img src="img/capa.webp" alt="" width="640" height="905" fetchpriority="high"></div>
         </div>
-        <div class="book-shadow"></div>
       </div>
+      <div class="phone"><span class="phone__notch"></span><img src="img/ficha-telemovel.webp" alt="" width="420" height="719"></div>
+      <div class="float-badge float-badge--1"><i>125</i>páginas · 19 capítulos</div>
+      <div class="float-badge float-badge--2"><i><svg class="ico"><use href="#i-moto"/></svg></i>Carro + bónus mota</div>
     </div>
   </div>
 </section>
@@ -656,14 +695,14 @@ input[type=range]:focus-visible{box-shadow:0 0 0 4px rgba(255,199,44,.4)}
         </ul>
         <div class="calc__vs">
           <svg class="ico"><use href="#i-book"/></svg>
-          <div><strong id="ebookPrice">[PREÇO] €</strong><span>é quanto custa o Carta à Primeira — uma vez só.</span></div>
+          <div><strong id="ebookPrice">17 €</strong><span>é quanto custa o Carta à Primeira — uma vez só.</span></div>
         </div>
         <p class="calc__msg" id="calcMsg">E isto sem contar com as semanas à espera de nova data.</p>
       </div>
     </div>
 
     <div class="cta-wrap reveal">
-      <a href="[LINK_CHECKOUT]" class="btn btn-cta btn-lg js-checkout">Prefiro investir [PREÇO] € e passar à primeira <svg class="ico"><use href="#i-arrow"/></svg></a>
+      <a href="[LINK_CHECKOUT]" class="btn btn-cta btn-lg js-checkout">Prefiro investir 17 € e passar à primeira <svg class="ico"><use href="#i-arrow"/></svg></a>
       <div class="cta-note"><svg class="ico" style="width:16px;height:16px"><use href="#i-shield"/></svg> Garantia de 7 dias · Acesso imediato</div>
     </div>
   </div>
@@ -673,7 +712,7 @@ input[type=range]:focus-visible{box-shadow:0 0 0 4px rgba(255,199,44,.4)}
 <section class="section" id="metodo">
   <div class="container center">
     <span class="eyebrow reveal"><svg class="ico" style="width:18px;height:18px"><use href="#i-light"/></svg> O método</span>
-    <h2 class="reveal">3 passos. 15 minutos. Todos os dias.</h2>
+    <h2 class="reveal">3 passos. Sessões de 15 minutos.</h2>
     <p class="lead reveal">Cada capítulo foi pensado para caber numa pausa: no autocarro, ao almoço ou antes de dormir.</p>
 
     <div class="steps" style="text-align:left">
@@ -716,66 +755,50 @@ input[type=range]:focus-visible{box-shadow:0 0 0 4px rgba(255,199,44,.4)}
     <h2 class="reveal">Vê como é o ebook por dentro</h2>
     <p class="lead reveal">Páginas limpas, caixas coloridas e quizzes que te dizem exatamente onde estás.</p>
 
-    <!-- GALERIA: troca cada bloco .page__ph por <img src="[IMAGEM_PAGINA_X]" alt="..."> -->
+    <!-- GALERIA: páginas reais do ebook (pasta img/). Clica para ampliar. -->
     <div class="gallery reveal">
       <div class="gallery__track" id="track">
         <figure class="slide">
-          <div class="page">
-            <div class="page__bar page__bar--y"></div><div class="page__bar page__bar--t"></div>
-            <div class="page__bar w90"></div><div class="page__bar"></div><div class="page__bar w80"></div><div class="page__bar w60"></div>
-            <div class="page__box" style="background:var(--yellow-100);color:#7A5600">★ Dica de ouro</div>
-            <div class="page__bar"></div><div class="page__bar w80"></div>
-            <div class="page__ph"><span class="ph">[IMAGEM_PAGINA_1]</span></div>
-          </div>
-          <figcaption>Início de capítulo<small>Objetivos claros e tempo estimado</small></figcaption>
+          <button class="shot" type="button" data-full="img/pagina-sinais.webp" aria-label="Ampliar: Sinais de trânsito">
+            <img src="img/pagina-sinais.webp" alt="Página do capítulo Sinais de trânsito, com sinais de perigo e de cedência de passagem" width="720" height="1018" loading="lazy">
+            <span class="shot__zoom"><svg class="ico"><use href="#i-zoom"/></svg></span>
+          </button>
+          <figcaption>Sinais de trânsito<small>Truques de formas e cores</small></figcaption>
         </figure>
         <figure class="slide">
-          <div class="page">
-            <div class="page__bar page__bar--t"></div>
-            <div class="page__bar w90"></div><div class="page__bar w60"></div>
-            <div class="page__box" style="background:var(--red-50);color:var(--red)">✗ Erro que chumba</div>
-            <div class="page__bar"></div><div class="page__bar w80"></div>
-            <div class="page__box" style="background:#FFF1E6;color:#C2410C">⚠ Rasteira do exame</div>
-            <div class="page__bar w90"></div>
-            <div class="page__ph"><span class="ph">[IMAGEM_PAGINA_2]</span></div>
-          </div>
-          <figcaption>Caixas de destaque<small>O que mais faz chumbar, assinalado</small></figcaption>
+          <button class="shot" type="button" data-full="img/pagina-rotundas.webp" aria-label="Ampliar: Rotundas">
+            <img src="img/pagina-rotundas.webp" alt="Página do capítulo Rotundas, com o esquema de vias e saídas" width="720" height="1018" loading="lazy">
+            <span class="shot__zoom"><svg class="ico"><use href="#i-zoom"/></svg></span>
+          </button>
+          <figcaption>Rotundas<small>As 3 regras com esquema a cores</small></figcaption>
         </figure>
         <figure class="slide">
-          <div class="page">
-            <div class="page__bar page__bar--t" style="width:50%"></div>
-            <div class="page__box" style="background:var(--blue-50);color:var(--blue-700)">Quiz · Capítulo 7</div>
-            <div class="page__bar w90"></div><div class="page__bar w60"></div><div class="page__bar w80"></div><div class="page__bar w60"></div><div class="page__bar w90"></div><div class="page__bar w60"></div>
-            <div class="page__ph"><span class="ph">[IMAGEM_PAGINA_3]</span></div>
-          </div>
-          <figcaption>Quiz no fim de cada capítulo<small>Perguntas ao estilo do exame</small></figcaption>
+          <button class="shot" type="button" data-full="img/pagina-quiz.webp" aria-label="Ampliar: Quiz em cada capítulo">
+            <img src="img/pagina-quiz.webp" alt="Página com o resumo do capítulo e o quiz sobre rotundas" width="720" height="1018" loading="lazy">
+            <span class="shot__zoom"><svg class="ico"><use href="#i-zoom"/></svg></span>
+          </button>
+          <figcaption>Quiz em cada capítulo<small>Perguntas ao estilo do exame</small></figcaption>
         </figure>
         <figure class="slide">
-          <div class="page">
-            <div class="page__bar page__bar--t" style="width:60%"></div>
-            <div class="page__box" style="background:var(--green-50);color:var(--green)">✓ Soluções explicadas</div>
-            <div class="page__bar"></div><div class="page__bar w80"></div><div class="page__bar w90"></div><div class="page__bar w60"></div>
-            <div class="page__ph"><span class="ph">[IMAGEM_PAGINA_4]</span></div>
-          </div>
-          <figcaption>Soluções logo a seguir<small>Percebes porquê, não só o quê</small></figcaption>
+          <button class="shot" type="button" data-full="img/pagina-simulado.webp" aria-label="Ampliar: Simulado final">
+            <img src="img/pagina-simulado.webp" alt="Página do simulado final com folha de respostas" width="720" height="1018" loading="lazy">
+            <span class="shot__zoom"><svg class="ico"><use href="#i-zoom"/></svg></span>
+          </button>
+          <figcaption>Simulado final<small>30 perguntas com folha de respostas</small></figcaption>
         </figure>
         <figure class="slide">
-          <div class="page">
-            <div class="page__bar page__bar--t"></div>
-            <div class="page__bar w60"></div>
-            <div class="page__box" style="background:var(--blue-900);color:var(--yellow)">Simulado final · 30 perguntas</div>
-            <div class="page__bar w90"></div><div class="page__bar w80"></div><div class="page__bar"></div>
-            <div class="page__ph"><span class="ph">[IMAGEM_PAGINA_5]</span></div>
-          </div>
-          <figcaption>Simulado final<small>Com grelha de correção</small></figcaption>
+          <button class="shot" type="button" data-full="img/pagina-resumo-bolso.webp" aria-label="Ampliar: Resumo de bolso">
+            <img src="img/pagina-resumo-bolso.webp" alt="Página do resumo de bolso com o essencial do código" width="720" height="1018" loading="lazy">
+            <span class="shot__zoom"><svg class="ico"><use href="#i-zoom"/></svg></span>
+          </button>
+          <figcaption>Resumo de bolso<small>O essencial para o dia do exame</small></figcaption>
         </figure>
         <figure class="slide">
-          <div class="page">
-            <div class="page__bar page__bar--y" style="width:60%"></div><div class="page__bar page__bar--t"></div>
-            <div class="page__bar w80"></div><div class="page__bar w60"></div><div class="page__bar w90"></div><div class="page__bar w60"></div><div class="page__bar w80"></div>
-            <div class="page__ph"><span class="ph">[IMAGEM_PAGINA_6]</span></div>
-          </div>
-          <figcaption>Resumo de bolso<small>Para rever no telemóvel</small></figcaption>
+          <button class="shot" type="button" data-full="img/pagina-ficha-revisao.webp" aria-label="Ampliar: Fichas de revisão">
+            <img src="img/pagina-ficha-revisao.webp" alt="Ficha de revisão do capítulo Sinais de trânsito" width="720" height="1018" loading="lazy">
+            <span class="shot__zoom"><svg class="ico"><use href="#i-zoom"/></svg></span>
+          </button>
+          <figcaption>Fichas de revisão<small>Feitas para o ecrã do telemóvel</small></figcaption>
         </figure>
       </div>
       <div class="gallery__nav">
@@ -853,7 +876,7 @@ input[type=range]:focus-visible{box-shadow:0 0 0 4px rgba(255,199,44,.4)}
 
     <div class="cta-wrap reveal">
       <a href="[LINK_CHECKOUT]" class="btn btn-cta btn-lg js-checkout">Quero o ebook completo <svg class="ico"><use href="#i-arrow"/></svg></a>
-      <div class="cta-note">de <s>[PREÇO_ANTIGO] €</s> por <b>[PREÇO] €</b> · Garantia de 7 dias</div>
+      <div class="cta-note">de <s>47 €</s> por <b>17 €</b> · Garantia de 7 dias</div>
     </div>
   </div>
 </section>
@@ -866,38 +889,41 @@ input[type=range]:focus-visible{box-shadow:0 0 0 4px rgba(255,199,44,.4)}
       <h2 class="reveal">19 capítulos. ~125 páginas. Do primeiro dia ao exame prático.</h2>
       <p class="lead reveal">Clica num capítulo para veres o que tem lá dentro.</p>
     </div>
-
-    <!-- CAPÍTULOS: confirma títulos e descrições com o índice final do ebook -->
     <div class="acc-group">
-      <div class="acc-group__t reveal">Parte 1 · Começar bem</div>
+      <div class="acc-group__t reveal">Parte 1 · Arrancar</div>
       <div class="acc reveal">
-        <details><summary><span class="acc__n">01</span>Como funciona a carta em Portugal<svg class="ico chev"><use href="#i-chev"/></svg></summary><div class="acc__c"><p>Passo a passo do processo: inscrição na escola, aulas, exame de código, exame de condução e prazos. Sem surpresas.</p></div></details>
-        <details><summary><span class="acc__n">02</span>O método dos 15 minutos por dia<svg class="ico chev"><use href="#i-chev"/></svg></summary><div class="acc__c"><p>Como usar o ebook: aprender, testar e corrigir. Mais os planos de 14 dias e intensivo de 7 dias.</p></div></details>
+        <details><summary><span class="acc__n">01</span>Bem-vindo(a) à tua carta<svg class="ico chev"><use href="#i-chev"/></svg></summary><div class="acc__c"><p>O método de estudo aos bocadinhos, como usar o livro, o plano de 14 dias, o intensivo de 7 dias e a tua checklist de progresso.</p></div></details>
+        <details><summary><span class="acc__n">02</span>O processo do zero à carta<svg class="ico chev"><use href="#i-chev"/></svg></summary><div class="acc__c"><p>O caminho todo: os 6 passos até à carta, o que pagas, quanto tempo demora e o que cada categoria te deixa conduzir.</p></div></details>
       </div>
-
-      <div class="acc-group__t reveal">Parte 2 · O código, tema a tema</div>
+      <div class="acc-group__t reveal">Parte 2 · A prova teórica (o código)</div>
       <div class="acc reveal">
-        <details><summary><span class="acc__n">03</span>Sinais de perigo, proibição e obrigação<svg class="ico chev"><use href="#i-chev"/></svg></summary><div class="acc__c"><p>Formas, cores e significados — com truques para nunca mais confundir sinais parecidos.</p></div></details>
-        <details><summary><span class="acc__n">04</span>Sinais de informação e marcas rodoviárias<svg class="ico chev"><use href="#i-chev"/></svg></summary><div class="acc__c"><p>Indicação, pré-sinalização, linhas contínuas e descontínuas, passadeiras e marcas no pavimento.</p></div></details>
-        <details><summary><span class="acc__n">05</span>Semáforos e ordens dos agentes<svg class="ico chev"><use href="#i-chev"/></svg></summary><div class="acc__c"><p>Sinalização luminosa e a hierarquia: quem manda quando o agente contradiz o semáforo.</p></div></details>
-        <details><summary><span class="acc__n">06</span>Cedência de passagem e cruzamentos<svg class="ico chev"><use href="#i-chev"/></svg></summary><div class="acc__c"><p>A regra da direita, exceções e as situações que mais aparecem no exame — explicadas com esquemas.</p></div></details>
-        <details><summary><span class="acc__n">07</span>Rotundas sem confusão<svg class="ico chev"><use href="#i-chev"/></svg></summary><div class="acc__c"><p>Qual a via a usar, quando sinalizar e como sair. O tema que mais baralha, finalmente simples.</p></div></details>
-        <details><summary><span class="acc__n">08</span>Velocidades e distâncias<svg class="ico chev"><use href="#i-chev"/></svg></summary><div class="acc__c"><p>Limites por tipo de via e veículo, distância de segurança, de reação e de travagem.</p></div></details>
-        <details><summary><span class="acc__n">09</span>Ultrapassagem, mudança de direção e posição na via<svg class="ico chev"><use href="#i-chev"/></svg></summary><div class="acc__c"><p>Quando podes, quando não podes e o que fazer em cada caso.</p></div></details>
-        <details><summary><span class="acc__n">10</span>Paragem, estacionamento e manobras<svg class="ico chev"><use href="#i-chev"/></svg></summary><div class="acc__c"><p>Onde é proibido parar e estacionar, marcha-atrás, inversão de marcha e as distâncias que caem no exame.</p></div></details>
-        <details><summary><span class="acc__n">11</span>Autoestradas, túneis e passagens de nível<svg class="ico chev"><use href="#i-chev"/></svg></summary><div class="acc__c"><p>Entradas, saídas, faixas, comportamento em túnel e travessia de linhas férreas.</p></div></details>
-        <details><summary><span class="acc__n">12</span>Álcool, drogas, medicamentos e fadiga<svg class="ico chev"><use href="#i-chev"/></svg></summary><div class="acc__c"><p>Taxas, efeitos na condução e consequências. Inclui o regime probatório.</p></div></details>
-        <details><summary><span class="acc__n">13</span>Infrações, coimas e carta por pontos<svg class="ico chev"><use href="#i-chev"/></svg></summary><div class="acc__c"><p>Leves, graves e muito graves, sanções acessórias e como funciona o sistema de pontos.</p></div></details>
-        <details><summary><span class="acc__n">14</span>Documentos, seguro, inspeção e equipamento<svg class="ico chev"><use href="#i-chev"/></svg></summary><div class="acc__c"><p>O que tens de levar sempre contigo e o que tem de estar no carro.</p></div></details>
-        <details><summary><span class="acc__n">15</span>Acidentes, socorro e condução em segurança<svg class="ico chev"><use href="#i-chev"/></svg></summary><div class="acc__c"><p>Como agir num acidente, noções de socorro, chuva, nevoeiro, noite e utentes vulneráveis.</p></div></details>
-        <details><summary><span class="acc__n">16</span>Mecânica básica e condução ecológica<svg class="ico chev"><use href="#i-chev"/></svg></summary><div class="acc__c"><p>Pneus, travões, luzes, avisos no painel e como poupar combustível.</p></div></details>
+        <details><summary><span class="acc__n">03</span>Como é o exame de código<svg class="ico chev"><use href="#i-chev"/></svg></summary><div class="acc__c"><p>Conhecer o formato tira metade dos nervos. Vês como funciona a prova e os truques para ler cada pergunta como um profissional.</p></div></details>
+        <details><summary><span class="acc__n">04</span>Sinais de trânsito<svg class="ico chev"><use href="#i-chev"/></svg></summary><div class="acc__c"><p>Os sinais são a língua da estrada. Com três truques de formas e cores, percebes a maioria dos sinais antes de leres o que dizem.</p></div></details>
+        <details><summary><span class="acc__n">05</span>Prioridades e cruzamentos<svg class="ico chev"><use href="#i-chev"/></svg></summary><div class="acc__c"><p>Quem passa primeiro? É a pergunta que mais aparece no exame. Uma regra de ouro e cinco exceções, com esquemas.</p></div></details>
+        <details><summary><span class="acc__n">06</span>Rotundas<svg class="ico chev"><use href="#i-chev"/></svg></summary><div class="acc__c"><p>Assustam muita gente, mas têm só três regras. Com o esquema certo, sabes sempre em que via entrar e quando mudar.</p></div></details>
+        <details><summary><span class="acc__n">07</span>Velocidades e distâncias<svg class="ico chev"><use href="#i-chev"/></svg></summary><div class="acc__c"><p>Uma tabela, um truque de números e uma regra de dois segundos. É quase tudo o que precisas para as perguntas de velocidade.</p></div></details>
+        <details><summary><span class="acc__n">08</span>Ultrapassagens e mudanças de direção<svg class="ico chev"><use href="#i-chev"/></svg></summary><div class="acc__c"><p>Onde é proibido ultrapassar e como fazer tudo pela ordem certa.</p></div></details>
+        <details><summary><span class="acc__n">09</span>Paragem e estacionamento<svg class="ico chev"><use href="#i-chev"/></svg></summary><div class="acc__c"><p>O exame está cheio de distâncias. Aqui tens todas num só esquema.</p></div></details>
+        <details><summary><span class="acc__n">10</span>Álcool, drogas, medicamentos e cansaço<svg class="ico chev"><use href="#i-chev"/></svg></summary><div class="acc__c"><p>Tudo o que te tira atenção ao volante, do copo de vinho ao telemóvel. Uma tabela, quatro mitos e sinais de alarme.</p></div></details>
+        <details><summary><span class="acc__n">11</span>Segurança e condução defensiva<svg class="ico chev"><use href="#i-chev"/></svg></summary><div class="acc__c"><p>Cintos, cadeirinhas, luzes, autoestrada, mau tempo e o que fazer numa avaria.</p></div></details>
+        <details><summary><span class="acc__n">12</span>Mecânica básica e o veículo<svg class="ico chev"><use href="#i-chev"/></svg></summary><div class="acc__c"><p>Ler o painel, verificar pneus e óleo e ter os documentos em ordem. Sem precisares de ser mecânico.</p></div></details>
+        <details><summary><span class="acc__n">13</span>Primeiros socorros<svg class="ico chev"><use href="#i-chev"/></svg></summary><div class="acc__c"><p>Três letras podem salvar uma vida: P, A, S. Poucas perguntas no exame, mas são sempre as mesmas.</p></div></details>
+        <details><summary><span class="acc__n">14</span>Simulado final: 30 perguntas<svg class="ico chev"><use href="#i-chev"/></svg></summary><div class="acc__c"><p>30 perguntas, 30 minutos, máximo 3 erros. Exatamente como no exame, com folha de respostas e correção.</p></div></details>
       </div>
-
-      <div class="acc-group__t reveal">Parte 3 · Exame prático e cabeça fria</div>
+      <div class="acc-group__t reveal">Parte 3 · A prova prática (carro)</div>
       <div class="acc reveal">
-        <details><summary><span class="acc__n">17</span>A prova prática de condução<svg class="ico chev"><use href="#i-chev"/></svg></summary><div class="acc__c"><p>O que o examinador avalia, verificações iniciais, manobras e os erros eliminatórios mais comuns.</p></div></details>
-        <details><summary><span class="acc__n">18</span>Comportamento e nervos sob controlo<svg class="ico chev"><use href="#i-chev"/></svg></summary><div class="acc__c"><p>Técnicas simples de respiração e preparação para o dia do exame — e o que fazer se errares a meio.</p></div></details>
-        <details><summary><span class="acc__n">19</span>FAQ: as dúvidas de quem está a tirar a carta<svg class="ico chev"><use href="#i-chev"/></svg></summary><div class="acc__c"><p>Respostas rápidas às perguntas que toda a gente faz (e tem vergonha de perguntar ao instrutor).</p></div></details>
+        <details><summary><span class="acc__n">15</span>O exame de condução<svg class="ico chev"><use href="#i-chev"/></svg></summary><div class="acc__c"><p>O que o examinador avalia, as manobras passo a passo e os erros que acabam com a prova.</p></div></details>
+      </div>
+      <div class="acc-group__t reveal">Bónus · A carta de mota</div>
+      <div class="acc reveal">
+        <details><summary><span class="acc__n">16</span>Carta de motociclos (A1, A2 e A)<svg class="ico chev"><use href="#i-chev"/></svg></summary><div class="acc__c"><p>O mesmo código, mais 10 perguntas, e uma prova prática em duas partes. Com treino, o parque deixa de meter medo.</p></div></details>
+      </div>
+      <div class="acc-group__t reveal">Parte 4 · Cabeça e reta final</div>
+      <div class="acc reveal">
+        <details><summary><span class="acc__n">17</span>Comportamento e cabeça<svg class="ico chev"><use href="#i-chev"/></svg></summary><div class="acc__c"><p>Muita gente sabe conduzir e chumba por nervos. A boa notícia: a calma treina-se, tal como o estacionamento.</p></div></details>
+        <details><summary><span class="acc__n">18</span>Perguntas e respostas<svg class="ico chev"><use href="#i-chev"/></svg></summary><div class="acc__c"><p>As dúvidas que mais aparecem nas escolas de condução, de alunos de carro e de mota. Respostas curtas e diretas.</p></div></details>
+        <details><summary><span class="acc__n">19</span>Resumo de bolso<svg class="ico chev"><use href="#i-chev"/></svg></summary><div class="acc__c"><p>O essencial do código em poucas páginas, para leres no dia do exame em 5 minutos.</p></div></details>
+        <details><summary><span class="acc__n">+</span>Fichas de revisão<svg class="ico chev"><use href="#i-chev"/></svg></summary><div class="acc__c"><p>Uma ficha por capítulo, uma por página, pensadas para o ecrã do telemóvel. Imprime-as ou guarda um print.</p></div></details>
       </div>
     </div>
   </div>
@@ -911,33 +937,33 @@ input[type=range]:focus-visible{box-shadow:0 0 0 4px rgba(255,199,44,.4)}
       <div class="bonus reveal reveal-d1">
         <span class="bonus__tag">Bónus 1</span>
         <div class="bonus__icon"><svg class="ico"><use href="#i-moto"/></svg></div>
-        <h3>Guia completo de mota</h3>
-        <p>Categorias A1, A2 e A: regras específicas, equipamento e prova prática de mota.</p>
-        <div class="bonus__val">Valor: <s>[VALOR_BONUS_MOTA] €</s> · Incluído</div>
+        <h3>Carta de mota (A1, A2, A)</h3>
+        <p>Um capítulo inteiro para a mota: as 10 perguntas extra, a prova prática em duas partes e caixas verdes ao longo do livro com o que muda.</p>
+        <div class="bonus__val"><svg class="ico"><use href="#i-check"/></svg> Incluído</div>
       </div>
       <div class="bonus reveal reveal-d2">
         <span class="bonus__tag">Bónus 2</span>
-        <div class="bonus__icon"><svg class="ico"><use href="#i-phone"/></svg></div>
-        <h3>Resumo de bolso</h3>
-        <p>O essencial de toda a matéria em poucas páginas, para rever no telemóvel em qualquer lado.</p>
-        <div class="bonus__val">Valor: <s>[VALOR_BONUS_RESUMO] €</s> · Incluído</div>
+        <div class="bonus__icon"><svg class="ico"><use href="#i-target"/></svg></div>
+        <h3>Simulado final de 30 perguntas</h3>
+        <p>30 perguntas, 30 minutos, máximo 3 erros, como no exame. Com folha de respostas e grelha de correção.</p>
+        <div class="bonus__val"><svg class="ico"><use href="#i-check"/></svg> Incluído</div>
       </div>
       <div class="bonus reveal reveal-d3">
         <span class="bonus__tag">Bónus 3</span>
-        <div class="bonus__icon"><svg class="ico"><use href="#i-print"/></svg></div>
-        <h3>Fichas de revisão</h3>
-        <p>Para imprimir ou guardar no telemóvel. Perfeitas para os últimos dias antes do exame.</p>
-        <div class="bonus__val">Valor: <s>[VALOR_BONUS_FICHAS] €</s> · Incluído</div>
+        <div class="bonus__icon"><svg class="ico"><use href="#i-phone"/></svg></div>
+        <h3>Resumo de bolso</h3>
+        <p>O essencial de toda a matéria em poucas páginas. Lês no dia do exame em 5 minutos.</p>
+        <div class="bonus__val"><svg class="ico"><use href="#i-check"/></svg> Incluído</div>
       </div>
       <div class="bonus reveal reveal-d4">
         <span class="bonus__tag">Bónus 4</span>
-        <div class="bonus__icon"><svg class="ico"><use href="#i-target"/></svg></div>
-        <h3>Simulado final de 30 perguntas</h3>
-        <p>Com grelha de correção, para testares tudo como no dia do exame.</p>
-        <div class="bonus__val">Valor: <s>[VALOR_BONUS_SIMULADO] €</s> · Incluído</div>
+        <div class="bonus__icon"><svg class="ico"><use href="#i-print"/></svg></div>
+        <h3>Fichas de revisão</h3>
+        <p>Uma por capítulo, feitas para o ecrã do telemóvel. Imprime-as ou guarda um print num álbum “Carta”.</p>
+        <div class="bonus__val"><svg class="ico"><use href="#i-check"/></svg> Incluído</div>
       </div>
     </div>
-    <p class="included reveal"><svg class="ico"><use href="#i-check"/></svg> Tudo incluído por [PREÇO] € — pagamento único, sem mensalidades.</p>
+    <p class="included reveal"><svg class="ico"><use href="#i-check"/></svg> Tudo incluído por 17 €: pagamento único, sem mensalidades. E o PDF é interativo, por isso podes marcar as respostas no ecrã.</p>
 
     <div class="cta-wrap reveal">
       <a href="[LINK_CHECKOUT]" class="btn btn-cta btn-lg js-checkout">Quero o ebook + bónus <svg class="ico"><use href="#i-arrow"/></svg></a>
@@ -951,72 +977,86 @@ input[type=range]:focus-visible{box-shadow:0 0 0 4px rgba(255,199,44,.4)}
   <div class="container center">
     <span class="eyebrow reveal"><svg class="ico" style="width:18px;height:18px"><use href="#i-cal"/></svg> O teu plano</span>
     <h2 class="reveal">Sabes sempre o que estudar hoje</h2>
-    <p class="lead reveal" style="color:#C9D7FF">Escolhe o ritmo. Cada dia são 1 a 2 sessões de 15 minutos.</p>
+    <p class="lead reveal" style="color:#C9D7FF">Escolhe o ritmo. Cada sessão tem 10 a 15 minutos: fazes uma, pausa, e voltas mais tarde.</p>
     <div class="plan-tabs reveal" role="tablist">
-      <button class="on" role="tab" aria-selected="true" data-plan="p14">Plano 14 dias</button>
+      <button class="on" role="tab" aria-selected="true" data-plan="p14">14 dias (recomendado)</button>
       <button role="tab" aria-selected="false" data-plan="p7">Intensivo 7 dias</button>
     </div>
   </div>
   <div class="container">
-    <!-- PLANO: confirma a distribuição com o plano do ebook -->
     <div class="plan-panel on" id="p14">
       <div class="road">
-        <div class="day reveal"><div class="day__pin"><span>1</span></div><div class="day__card"><span class="tag">Arranque</span><h3>Como funciona a carta + o método</h3><p>Percebes o processo e preparas o teu plano.</p></div></div>
-        <div class="day reveal"><div class="day__pin"><span>2</span></div><div class="day__card"><span class="tag">Sinais</span><h3>Perigo, proibição e obrigação</h3><p>Leitura + quiz do capítulo.</p></div></div>
-        <div class="day reveal"><div class="day__pin"><span>3</span></div><div class="day__card"><span class="tag">Sinais</span><h3>Informação e marcas rodoviárias</h3><p>Leitura + quiz + truques de memória.</p></div></div>
-        <div class="day reveal"><div class="day__pin"><span>4</span></div><div class="day__card"><span class="tag">Regras</span><h3>Semáforos e ordens dos agentes</h3><p>Quem manda em cada situação.</p></div></div>
-        <div class="day reveal"><div class="day__pin"><span>5</span></div><div class="day__card"><span class="tag">Regras</span><h3>Cedência de passagem e cruzamentos</h3><p>O tema que mais pontos vale no exame.</p></div></div>
-        <div class="day reveal"><div class="day__pin"><span>6</span></div><div class="day__card"><span class="tag">Regras</span><h3>Rotundas</h3><p>Esquemas passo a passo + quiz.</p></div></div>
-        <div class="day day--rev reveal"><div class="day__pin"><span>7</span></div><div class="day__card"><span class="tag">Revisão</span><h3>Revisão da semana 1</h3><p>Refazes os quizzes onde erraste.</p></div></div>
-        <div class="day reveal"><div class="day__pin"><span>8</span></div><div class="day__card"><span class="tag">Na estrada</span><h3>Velocidades e distâncias</h3><p>Limites, travagem e distância de segurança.</p></div></div>
-        <div class="day reveal"><div class="day__pin"><span>9</span></div><div class="day__card"><span class="tag">Na estrada</span><h3>Ultrapassagem, manobras e estacionamento</h3><p>Quando podes e quando não podes.</p></div></div>
-        <div class="day reveal"><div class="day__pin"><span>10</span></div><div class="day__card"><span class="tag">Na estrada</span><h3>Autoestradas, túneis e passagens de nível</h3><p>Leitura + quiz.</p></div></div>
-        <div class="day reveal"><div class="day__pin"><span>11</span></div><div class="day__card"><span class="tag">Responsabilidade</span><h3>Álcool, fadiga, infrações e pontos</h3><p>Taxas, coimas e o regime probatório.</p></div></div>
-        <div class="day reveal"><div class="day__pin"><span>12</span></div><div class="day__card"><span class="tag">Segurança</span><h3>Documentos, acidentes e mecânica básica</h3><p>Fechas a matéria do código.</p></div></div>
-        <div class="day day--rev reveal"><div class="day__pin"><span>13</span></div><div class="day__card"><span class="tag">Teste</span><h3>Simulado final de 30 perguntas</h3><p>Corriges com a grelha e revês os pontos fracos.</p></div></div>
-        <div class="day day--final reveal"><div class="day__pin"><span>14</span></div><div class="day__card"><span class="tag">Reta final</span><h3>Fichas de revisão + nervos sob controlo</h3><p>Resumo de bolso e preparação para o dia do exame.</p></div></div>
+        <div class="day reveal"><div class="day__pin"><span>1</span></div><div class="day__card"><span class="tag">Arranque</span><h3>O método e o processo da carta</h3><p>Cap. 1 e 2 · 2 sessões</p></div></div>
+        <div class="day reveal"><div class="day__pin"><span>2</span></div><div class="day__card"><span class="tag">Código</span><h3>Como é o exame + sinais de perigo e cedência</h3><p>Cap. 3 e 4 · 3 sessões</p></div></div>
+        <div class="day reveal"><div class="day__pin"><span>3</span></div><div class="day__card"><span class="tag">Sinais</span><h3>Proibição, obrigação, informação e marcas</h3><p>Cap. 4 + quiz · 3 sessões</p></div></div>
+        <div class="day reveal"><div class="day__pin"><span>4</span></div><div class="day__card"><span class="tag">Regras</span><h3>Prioridades e cruzamentos</h3><p>Cap. 5 + quiz · 3 sessões</p></div></div>
+        <div class="day reveal"><div class="day__pin"><span>5</span></div><div class="day__card"><span class="tag">Regras</span><h3>Rotundas + refazer as erradas dos sinais</h3><p>Cap. 6 + quiz · 3 sessões</p></div></div>
+        <div class="day reveal"><div class="day__pin"><span>6</span></div><div class="day__card"><span class="tag">Na estrada</span><h3>Velocidades e distâncias</h3><p>Cap. 7 + quiz · 3 sessões</p></div></div>
+        <div class="day day--rev reveal"><div class="day__pin"><span>7</span></div><div class="day__card"><span class="tag">Revisão</span><h3>Refaz só o que erraste nos quizzes 4 a 7</h3><p>2 sessões</p></div></div>
+        <div class="day reveal"><div class="day__pin"><span>8</span></div><div class="day__card"><span class="tag">Na estrada</span><h3>Ultrapassagens e mudanças de direção</h3><p>Cap. 8 + quiz · 3 sessões</p></div></div>
+        <div class="day reveal"><div class="day__pin"><span>9</span></div><div class="day__card"><span class="tag">Na estrada</span><h3>Estacionamento + álcool e drogas</h3><p>Cap. 9 e 10 + quizzes · 4 sessões</p></div></div>
+        <div class="day reveal"><div class="day__pin"><span>10</span></div><div class="day__card"><span class="tag">Segurança</span><h3>Segurança e condução defensiva</h3><p>Cap. 11 + quiz · 3 sessões</p></div></div>
+        <div class="day reveal"><div class="day__pin"><span>11</span></div><div class="day__card"><span class="tag">Segurança</span><h3>Mecânica e primeiros socorros</h3><p>Cap. 12 e 13 + quizzes · 4 sessões</p></div></div>
+        <div class="day day--rev reveal"><div class="day__pin"><span>12</span></div><div class="day__card"><span class="tag">Teste</span><h3>Simulado final de 30 perguntas, com cronómetro</h3><p>Cap. 14 + correção · 3 sessões</p></div></div>
+        <div class="day reveal"><div class="day__pin"><span>13</span></div><div class="day__card"><span class="tag">Reta final</span><h3>Refaz todas as erradas + nervos e cabeça</h3><p>Cap. 17 · 3 sessões</p></div></div>
+        <div class="day day--final reveal"><div class="day__pin"><span>14</span></div><div class="day__card"><span class="tag">Pronto</span><h3>Resumo de bolso e descanso</h3><p>Amanhã estás pronto(a)! · 2 sessões</p></div></div>
       </div>
     </div>
     <div class="plan-panel" id="p7">
       <div class="road">
-        <div class="day reveal"><div class="day__pin"><span>1</span></div><div class="day__card"><span class="tag">Arranque</span><h3>Processo + todos os sinais</h3><p>2 sessões de 15 min.</p></div></div>
-        <div class="day reveal"><div class="day__pin"><span>2</span></div><div class="day__card"><span class="tag">Regras</span><h3>Semáforos, agentes e cedência de passagem</h3><p>2 sessões + quizzes.</p></div></div>
-        <div class="day reveal"><div class="day__pin"><span>3</span></div><div class="day__card"><span class="tag">Regras</span><h3>Rotundas, velocidades e distâncias</h3><p>2 sessões + quizzes.</p></div></div>
-        <div class="day reveal"><div class="day__pin"><span>4</span></div><div class="day__card"><span class="tag">Na estrada</span><h3>Manobras, estacionamento, autoestradas</h3><p>2 sessões + quizzes.</p></div></div>
-        <div class="day reveal"><div class="day__pin"><span>5</span></div><div class="day__card"><span class="tag">Responsabilidade</span><h3>Álcool, infrações, documentos e acidentes</h3><p>2 sessões + quizzes.</p></div></div>
-        <div class="day day--rev reveal"><div class="day__pin"><span>6</span></div><div class="day__card"><span class="tag">Teste</span><h3>Simulado de 30 perguntas + correção</h3><p>Revês só o que erraste.</p></div></div>
-        <div class="day day--final reveal"><div class="day__pin"><span>7</span></div><div class="day__card"><span class="tag">Reta final</span><h3>Fichas de revisão + preparação mental</h3><p>Chegas ao exame com a cabeça fria.</p></div></div>
+        <div class="day reveal"><div class="day__pin"><span>1</span></div><div class="day__card"><span class="tag">Arranque</span><h3>Método, processo, exame e sinais</h3><p>Cap. 1 a 4 + quiz · 5 sessões</p></div></div>
+        <div class="day reveal"><div class="day__pin"><span>2</span></div><div class="day__card"><span class="tag">Regras</span><h3>Prioridades e rotundas</h3><p>Cap. 5 e 6 + quizzes · 4 sessões</p></div></div>
+        <div class="day reveal"><div class="day__pin"><span>3</span></div><div class="day__card"><span class="tag">Na estrada</span><h3>Velocidades e ultrapassagens</h3><p>Cap. 7 e 8 + quizzes · 4 sessões</p></div></div>
+        <div class="day reveal"><div class="day__pin"><span>4</span></div><div class="day__card"><span class="tag">Segurança</span><h3>Estacionamento, álcool e segurança</h3><p>Cap. 9, 10 e 11 + quizzes · 5 sessões</p></div></div>
+        <div class="day reveal"><div class="day__pin"><span>5</span></div><div class="day__card"><span class="tag">Segurança</span><h3>Mecânica, primeiros socorros e revisão das erradas</h3><p>Cap. 12 e 13 · 4 sessões</p></div></div>
+        <div class="day day--rev reveal"><div class="day__pin"><span>6</span></div><div class="day__card"><span class="tag">Teste</span><h3>Simulado final + correção + refazer as erradas</h3><p>Cap. 14 · 4 sessões</p></div></div>
+        <div class="day day--final reveal"><div class="day__pin"><span>7</span></div><div class="day__card"><span class="tag">Pronto</span><h3>Nervos e cabeça + resumo de bolso + noite bem dormida</h3><p>Cap. 17 e 19 · 2 sessões</p></div></div>
       </div>
     </div>
     <div class="finish reveal"><span><b>🏁 Pronto para o exame</b></span></div>
   </div>
 </section>
 
-<!-- ================= 8. DEPOIMENTOS (ESPAÇOS RESERVADOS) ================= -->
-<section class="section" id="depoimentos">
+<!-- ================= 8. FEITO PARA A TUA SITUAÇÃO =================
+     Depoimentos reais: quando tiveres, cola aqui cartões neste formato (só com autorização da pessoa):
+     <div class="tcard"><div class="tcard__top"><img class="tcard__avatar" src="[FOTO]" alt=""><div class="tcard__who">[NOME]<small>[CIDADE]</small></div></div><div class="tcard__stars">★★★★★</div><p class="tcard__text">[TEXTO]</p></div>
+-->
+<section class="section" id="para-ti">
   <div class="container center">
-    <span class="eyebrow reveal"><svg class="ico" style="width:18px;height:18px"><use href="#i-chat"/></svg> Quem já usou</span>
-    <h2 class="reveal">O que dizem os alunos</h2>
-    <div class="counter reveal"><span class="counter__ico"><svg class="ico"><use href="#i-users"/></svg></span><span><span class="ph">[Nº]</span> alunos já usaram o Carta à Primeira</span></div>
-
-    <!-- 6 DEPOIMENTOS: usa apenas depoimentos reais, com autorização da pessoa.
-         Para cada cartão: troca o avatar por <img src="[FOTO]" alt="">, preenche nome, cidade e texto. -->
-    <div class="tgrid" style="text-align:left">
-      <div class="tcard reveal"><div class="tcard__top"><div class="tcard__avatar"><svg class="ico"><use href="#i-user"/></svg></div><div class="tcard__who"><span class="ph">[NOME]</span><small><span class="ph">[CIDADE]</span></small></div></div><div class="tcard__text"><span class="ph">[DEPOIMENTO REAL A INSERIR: nome, cidade, foto, texto]</span></div></div>
-      <div class="tcard reveal reveal-d1"><div class="tcard__top"><div class="tcard__avatar"><svg class="ico"><use href="#i-user"/></svg></div><div class="tcard__who"><span class="ph">[NOME]</span><small><span class="ph">[CIDADE]</span></small></div></div><div class="tcard__text"><span class="ph">[DEPOIMENTO REAL A INSERIR: nome, cidade, foto, texto]</span></div></div>
-      <div class="tcard reveal reveal-d2"><div class="tcard__top"><div class="tcard__avatar"><svg class="ico"><use href="#i-user"/></svg></div><div class="tcard__who"><span class="ph">[NOME]</span><small><span class="ph">[CIDADE]</span></small></div></div><div class="tcard__text"><span class="ph">[DEPOIMENTO REAL A INSERIR: nome, cidade, foto, texto]</span></div></div>
-      <div class="tcard reveal"><div class="tcard__top"><div class="tcard__avatar"><svg class="ico"><use href="#i-user"/></svg></div><div class="tcard__who"><span class="ph">[NOME]</span><small><span class="ph">[CIDADE]</span></small></div></div><div class="tcard__text"><span class="ph">[DEPOIMENTO REAL A INSERIR: nome, cidade, foto, texto]</span></div></div>
-      <div class="tcard reveal reveal-d1"><div class="tcard__top"><div class="tcard__avatar"><svg class="ico"><use href="#i-user"/></svg></div><div class="tcard__who"><span class="ph">[NOME]</span><small><span class="ph">[CIDADE]</span></small></div></div><div class="tcard__text"><span class="ph">[DEPOIMENTO REAL A INSERIR: nome, cidade, foto, texto]</span></div></div>
-      <div class="tcard reveal reveal-d2"><div class="tcard__top"><div class="tcard__avatar"><svg class="ico"><use href="#i-user"/></svg></div><div class="tcard__who"><span class="ph">[NOME]</span><small><span class="ph">[CIDADE]</span></small></div></div><div class="tcard__text"><span class="ph">[DEPOIMENTO REAL A INSERIR: nome, cidade, foto, texto]</span></div></div>
+    <span class="eyebrow reveal"><svg class="ico" style="width:18px;height:18px"><use href="#i-users"/></svg> Feito para a tua realidade</span>
+    <h2 class="reveal">Seja qual for o teu ponto de partida</h2>
+    <p class="lead reveal">Escrito a pensar em quem tem pouco tempo, nervos e muitas dúvidas.</p>
+    <div class="persona-grid">
+      <div class="persona reveal">
+        <div class="persona__head"><span class="persona__icon"><svg class="ico"><use href="#i-clock"/></svg></span><h3>Tens 18 anos e a agenda cheia</h3></div>
+        <p class="persona__q">“Entre a escola, o part-time e os amigos, não tenho horas seguidas para estudar.”</p>
+        <p class="persona__fix"><svg class="ico"><use href="#i-check"/></svg><span>Cada sessão tem 10–15 minutos e acaba numa etiqueta amarela. Estudas no autocarro e paras quando o cronómetro toca.</span></p>
+      </div>
+      <div class="persona reveal reveal-d1">
+        <div class="persona__head"><span class="persona__icon"><svg class="ico"><use href="#i-cal"/></svg></span><h3>Adiaste a carta durante anos</h3></div>
+        <p class="persona__q">“Já não estudo há muito tempo e nem sei por onde começar.”</p>
+        <p class="persona__fix"><svg class="ico"><use href="#i-check"/></svg><span>Começas do zero: os 6 passos até à carta, custos e prazos. Depois, o plano diz-te exatamente o que ler em cada dia.</span></p>
+      </div>
+      <div class="persona reveal reveal-d2">
+        <div class="persona__head"><span class="persona__icon"><svg class="ico"><use href="#i-chat"/></svg></span><h3>Chegaste a Portugal há pouco</h3></div>
+        <p class="persona__q">“As regras são diferentes e as perguntas parecem feitas para enganar.”</p>
+        <p class="persona__fix"><svg class="ico"><use href="#i-check"/></svg><span>Português claro e frases curtas. As caixas “Rasteira do exame” mostram as armadilhas de linguagem, como “posso” e “devo”.</span></p>
+      </div>
+      <div class="persona reveal reveal-d3">
+        <div class="persona__head"><span class="persona__icon"><svg class="ico"><use href="#i-repeat"/></svg></span><h3>Já chumbaste uma vez</h3></div>
+        <p class="persona__q">“Não quero pagar outra vez e voltar a ficar em branco no exame.”</p>
+        <p class="persona__fix"><svg class="ico"><use href="#i-check"/></svg><span>Quizzes em cada capítulo, refazes só as erradas e fazes um simulado de 30 perguntas antes do dia. E há um capítulo só sobre nervos.</span></p>
+      </div>
     </div>
 
-    <!-- PRINTS DE WHATSAPP / INSTAGRAM: troca cada bloco por <img src="[PRINT_X]" alt="Mensagem de aluno"> -->
-    <h3 class="reveal" style="margin-top:50px">Mensagens que recebemos</h3>
-    <div class="prints">
-      <div class="print reveal"><svg class="ico"><use href="#i-image"/></svg><span class="ph">[PRINT_WHATSAPP_1]</span></div>
-      <div class="print reveal reveal-d1"><svg class="ico"><use href="#i-image"/></svg><span class="ph">[PRINT_WHATSAPP_2]</span></div>
-      <div class="print reveal reveal-d2"><svg class="ico"><use href="#i-image"/></svg><span class="ph">[PRINT_INSTAGRAM_1]</span></div>
-      <div class="print reveal reveal-d3"><svg class="ico"><use href="#i-image"/></svg><span class="ph">[PRINT_INSTAGRAM_2]</span></div>
+    <div class="passei reveal">
+      <img src="img/passei-a-primeira.webp" alt="Página do ebook: certificado pessoal Passei à primeira!" width="620" height="695" loading="lazy">
+      <div>
+        <span class="eyebrow"><svg class="ico" style="width:18px;height:18px"><use href="#i-star"/></svg> A última página é tua</span>
+        <h3>“Passei à primeira!”</h3>
+        <p>No fim do livro tens um certificado pessoal para preencheres no dia em que passares. Vais querer emoldurá-lo.</p>
+        <p class="passei__share">Quando passares, envia-nos uma foto em <b>[@INSTAGRAM]</b>. Adoramos partilhar vitórias.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -1045,7 +1085,7 @@ input[type=range]:focus-visible{box-shadow:0 0 0 4px rgba(255,199,44,.4)}
         <ul>
           <li><svg class="ico"><use href="#i-x"/></svg>Procuras uma forma de não fazer as aulas obrigatórias (o ebook complementa a escola, não a substitui).</li>
           <li><svg class="ico"><use href="#i-x"/></svg>Queres uma “aprovação garantida” sem estudar — isso não existe.</li>
-          <li><svg class="ico"><use href="#i-x"/></svg>Não estás disposto a dedicar 15 minutos por dia.</li>
+          <li><svg class="ico"><use href="#i-x"/></svg>Não estás disposto a estudar um bocadinho todos os dias.</li>
           <li><svg class="ico"><use href="#i-x"/></svg>Precisas de carta de pesados (C, D) — este guia é para carro e mota.</li>
         </ul>
       </div>
@@ -1063,17 +1103,17 @@ input[type=range]:focus-visible{box-shadow:0 0 0 4px rgba(255,199,44,.4)}
       <div class="offer__head">🚦 PREÇO ESPECIAL DE LANÇAMENTO</div>
       <div class="offer__body">
         <div class="offer__mini" style="text-align:left">
-          <div class="mini-book">Carta<em>à Primeira</em></div>
+          <img class="mini-book" src="img/capa.webp" alt="" width="640" height="905" loading="lazy">
           <div><h3>Carta à Primeira</h3><p>Ebook PDF · ~125 páginas · Carro + Mota</p></div>
         </div>
         <ul class="offer__list" style="text-align:left">
-          <li><svg class="ico"><use href="#i-check"/></svg>Ebook completo: 19 capítulos (carta B)<span class="v">[VALOR_EBOOK] €</span></li>
+          <li><svg class="ico"><use href="#i-check"/></svg>Ebook completo: 19 capítulos, ~125 páginas (carta B)</li>
           <li><svg class="ico"><use href="#i-check"/></svg>Quiz em cada capítulo com soluções explicadas</li>
           <li><svg class="ico"><use href="#i-check"/></svg>Plano de 14 dias + plano intensivo de 7 dias</li>
-          <li><svg class="ico"><use href="#i-check"/></svg>Bónus: guia completo de mota (A1, A2, A)<span class="v">[VALOR_BONUS_MOTA] €</span></li>
-          <li><svg class="ico"><use href="#i-check"/></svg>Bónus: simulado final de 30 perguntas<span class="v">[VALOR_BONUS_SIMULADO] €</span></li>
-          <li><svg class="ico"><use href="#i-check"/></svg>Bónus: resumo de bolso<span class="v">[VALOR_BONUS_RESUMO] €</span></li>
-          <li><svg class="ico"><use href="#i-check"/></svg>Bónus: fichas de revisão<span class="v">[VALOR_BONUS_FICHAS] €</span></li>
+          <li><svg class="ico"><use href="#i-check"/></svg>Bónus: carta de mota (A1, A2, A)</li>
+          <li><svg class="ico"><use href="#i-check"/></svg>Bónus: simulado final de 30 perguntas</li>
+          <li><svg class="ico"><use href="#i-check"/></svg>Bónus: resumo de bolso + fichas de revisão</li>
+          <li><svg class="ico"><use href="#i-check"/></svg>PDF interativo: marca as respostas no ecrã</li>
         </ul>
 
         <div class="offer__price">
@@ -1085,9 +1125,9 @@ input[type=range]:focus-visible{box-shadow:0 0 0 4px rgba(255,199,44,.4)}
             <div class="cd"><b id="cdM">00</b><small>min</small></div>
             <div class="cd"><b id="cdS">00</b><small>seg</small></div>
           </div>
-          <div class="offer__from">Valor total: <s>[VALOR_TOTAL] €</s> · Hoje: de <s>[PREÇO_ANTIGO] €</s> por</div>
-          <div class="offer__now">[PREÇO]<small> €</small></div>
-          <div class="offer__save">Pagamento único · sem mensalidades</div>
+          <div class="offer__from">De <s>47 €</s> por apenas</div>
+          <div class="offer__now">17<small> €</small></div>
+          <div class="offer__save">Poupas 30 € · pagamento único</div>
           <a href="[LINK_CHECKOUT]" class="btn btn-cta btn-lg btn-block pulse js-checkout">Sim, quero passar à primeira <svg class="ico"><use href="#i-arrow"/></svg></a>
           <div class="offer__pay">
             <span class="pay"><svg class="ico"><use href="#i-phone"/></svg>MB Way</span>
@@ -1145,10 +1185,12 @@ input[type=range]:focus-visible{box-shadow:0 0 0 4px rgba(255,199,44,.4)}
       <details><summary>O ebook substitui as aulas da escola de condução?<svg class="ico chev"><use href="#i-chev"/></svg></summary><div class="acc__c"><p><b>Não.</b> As aulas teóricas e práticas exigidas por lei continuam obrigatórias e têm de ser feitas numa escola de condução. O Carta à Primeira é um guia de estudo complementar para aproveitares melhor essas aulas e chegares ao exame confiante.</p></div></details>
       <details><summary>Como recebo o ebook?<svg class="ico chev"><use href="#i-chev"/></svg></summary><div class="acc__c"><p>Logo após a confirmação do pagamento, recebes um email da Hotmart com o acesso ao PDF. Com cartão e MB Way costuma ser imediato; com referência Multibanco, o acesso chega assim que o pagamento for confirmado. Não te esqueças de ver a pasta de spam/promoções.</p></div></details>
       <details><summary>Funciona no telemóvel?<svg class="ico chev"><use href="#i-chev"/></svg></summary><div class="acc__c"><p>Sim. É um PDF que abres no telemóvel, tablet ou computador. O resumo de bolso e as fichas de revisão foram pensados para leres no telemóvel ou imprimires, como preferires.</p></div></details>
+      <details><summary>Posso marcar as respostas no ecrã?<svg class="ico chev"><use href="#i-chev"/></svg></summary><div class="acc__c"><p>Sim. O PDF é interativo: num leitor que aceite formulários (como o Adobe Acrobat Reader) marcas as opções dos quizzes, as checklists e os espaços para escrever no computador, tablet ou telemóvel. Também podes imprimir.</p></div></details>
+      <details><summary>As perguntas são as do exame oficial?<svg class="ico chev"><use href="#i-chev"/></svg></summary><div class="acc__c"><p>Não. Foram escritas para este livro ao estilo do exame, com soluções explicadas. Não são cópias das perguntas oficiais. Vale a pena treinares também com as perguntas que o IMT publica no seu site.</p></div></details>
       <details><summary>Garante que passo no exame?<svg class="ico chev"><use href="#i-chev"/></svg></summary><div class="acc__c"><p>Ninguém pode garantir isso de forma honesta — depende do teu estudo e do dia do exame. O que o ebook te dá é um método claro, prática constante e foco nos erros que mais fazem chumbar, para aumentares muito as tuas hipóteses de passar à primeira.</p></div></details>
       <details><summary>Sou imigrante. Serve para mim?<svg class="ico chev"><use href="#i-chev"/></svg></summary><div class="acc__c"><p>Sim. O ebook está escrito em português de Portugal, com frases curtas e explicações simples, e cobre as regras portuguesas. Se tiveres uma carta estrangeira e quiseres saber se podes trocá-la, confirma as regras no IMT (imt-ip.pt).</p></div></details>
-      <details><summary>Quanto tempo preciso por dia?<svg class="ico chev"><use href="#i-chev"/></svg></summary><div class="acc__c"><p>10 a 15 minutos por sessão. No plano de 14 dias fazes 1 a 2 sessões por dia; no plano intensivo de 7 dias, 2 sessões por dia.</p></div></details>
-      <details><summary>A matéria está atualizada?<svg class="ico chev"><use href="#i-chev"/></svg></summary><div class="acc__c"><p>O conteúdo foi revisto em <span class="ph">[DATA_ÚLTIMA_ATUALIZAÇÃO]</span> com base no Código da Estrada em vigor. As regras e taxas podem mudar, por isso confirma sempre em imt-ip.pt.</p></div></details>
+      <details><summary>Quanto tempo preciso por dia?<svg class="ico chev"><use href="#i-chev"/></svg></summary><div class="acc__c"><p>Cada sessão tem 10 a 15 minutos. No plano de 14 dias (o recomendado) fazes 2 a 4 sessões por dia; no intensivo de 7 dias, 4 a 5, com pausas entre elas. Podes espalhá-las pelo dia: no autocarro, ao almoço, antes de dormir.</p></div></details>
+      <details><summary>A matéria está atualizada?<svg class="ico chev"><use href="#i-chev"/></svg></summary><div class="acc__c"><p>Sim. Foi revisto em dezembro de 2026 com base no Código da Estrada, no Regulamento da Habilitação Legal para Conduzir e na informação pública do IMT e do gov.pt. As regras e taxas podem mudar, por isso confirma sempre em imt-ip.pt.</p></div></details>
       <details><summary>Que formas de pagamento aceitam?<svg class="ico chev"><use href="#i-chev"/></svg></summary><div class="acc__c"><p>MB Way, referência Multibanco e cartão de crédito/débito, através da Hotmart — uma plataforma de pagamento segura.</p></div></details>
       <details><summary>E se não gostar?<svg class="ico chev"><use href="#i-chev"/></svg></summary><div class="acc__c"><p>Tens 7 dias de garantia. Pedes o reembolso e recebes 100% do valor, sem perguntas.</p></div></details>
     </div>
@@ -1159,10 +1201,10 @@ input[type=range]:focus-visible{box-shadow:0 0 0 4px rgba(255,199,44,.4)}
 <section class="section section--blue final" id="final">
   <div class="container center narrow">
     <h2 class="reveal">Daqui a 14 dias podes estar pronto para o exame.<br><span style="color:var(--yellow)">Ou a pagar outra vez.</span></h2>
-    <p class="lead reveal" style="color:#C9D7FF">15 minutos por dia. Um método claro. Garantia de 7 dias. A decisão é tua.</p>
+    <p class="lead reveal" style="color:#C9D7FF">Sessões de 15 minutos. Um método claro. Garantia de 7 dias. A decisão é tua.</p>
     <div class="cta-wrap reveal" id="final-cta">
       <a href="[LINK_CHECKOUT]" class="btn btn-cta btn-lg pulse js-checkout">Quero passar à primeira <svg class="ico"><use href="#i-arrow"/></svg></a>
-      <div class="cta-note">de <s>[PREÇO_ANTIGO] €</s> por <b style="color:#fff">[PREÇO] €</b> · MB Way, Multibanco ou cartão</div>
+      <div class="cta-note">de <s>47 €</s> por <b style="color:#fff">17 €</b> · MB Way, Multibanco ou cartão</div>
     </div>
   </div>
 </section>
@@ -1178,7 +1220,7 @@ input[type=range]:focus-visible{box-shadow:0 0 0 4px rgba(255,199,44,.4)}
     </div>
     <div class="footer__grid">
       <div>
-        <a href="#topo" class="logo" style="color:#fff"><span class="logo__mark" style="background:var(--yellow)"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20z" fill="#0B2E73"/><path d="M12 10v4M12 17h.01" stroke="#FFC72C" stroke-width="2.4" stroke-linecap="round"/></svg></span>Carta à Primeira</a>
+        <a href="#topo" class="logo" style="color:#fff"><svg class="logo__mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#1747B5"/><path d="M10 21.5l6.5 6.5L30 13" fill="none" stroke="#FFC72C" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 21.5l6.5 6.5L30 13" fill="none" stroke="#0B2E73" stroke-width="1.3" stroke-dasharray="2.4 2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="logo__txt">Carta <b>à Primeira</b></span></a>
         <p style="margin-top:12px">O método para passar no código e na condução sem chumbar.</p>
         <p style="margin:0"><span class="ph">[NOME_EMPRESA_OU_TITULAR]</span> · NIF <span class="ph">[NIF]</span><br><span class="ph">[MORADA]</span></p>
       </div>
@@ -1207,9 +1249,14 @@ input[type=range]:focus-visible{box-shadow:0 0 0 4px rgba(255,199,44,.4)}
   </div>
 </footer>
 
+<dialog class="lightbox" id="lightbox" aria-label="Página do ebook ampliada">
+  <button class="lightbox__close" type="button" aria-label="Fechar"><svg class="ico"><use href="#i-x"/></svg></button>
+  <img src="" alt="">
+</dialog>
+
 <!-- ================= BARRA FIXA (MOBILE) ================= -->
 <div class="sticky-cta" id="sticky" aria-hidden="true">
-  <div class="sticky-cta__p"><s>[PREÇO_ANTIGO] €</s><b>[PREÇO] €</b></div>
+  <div class="sticky-cta__p"><s>47 €</s><b>17 €</b></div>
   <a href="[LINK_CHECKOUT]" class="btn btn-cta js-checkout" tabindex="-1">Quero passar à primeira</a>
 </div>
 
@@ -1218,7 +1265,7 @@ input[type=range]:focus-visible{box-shadow:0 0 0 4px rgba(255,199,44,.4)}
    CONFIGURAÇÃO — muda aqui (ou faz "procurar e substituir" dos [ ]).
    ===================================================================== */
 var CONFIG = {
-  preco: '[PREÇO]',                 // ex.: '19,90'  (usado no Pixel e na calculadora)
+  preco: '17',                    // preço atual em euros, ex.: '17' ou '19,90'  (usado no Pixel e na calculadora)
   linkCheckout: '[LINK_CHECKOUT]',  // link de checkout da Hotmart
   // Contagem decrescente: SÓ preenche se a promoção acabar mesmo nessa data.
   // Formato: '2026-12-31T23:59:00'. Deixa '[DATA_FIM_PROMO]' para esconder.
@@ -1342,6 +1389,17 @@ var CONFIG = {
   $('#prev').addEventListener('click', function(){ go(current() - 1); });
   $('#next').addEventListener('click', function(){ go(current() + 1); });
   syncDots();
+
+  /* ---------- Lightbox das páginas ---------- */
+  var lb = $('#lightbox');
+  if (lb && typeof lb.showModal === 'function') {
+    var lbImg = $('img', lb);
+    $$('.shot').forEach(function(b){
+      b.addEventListener('click', function(){ lbImg.src = b.dataset.full; lbImg.alt = $('img', b).alt; lb.showModal(); });
+    });
+    $('.lightbox__close', lb).addEventListener('click', function(){ lb.close(); });
+    lb.addEventListener('click', function(e){ if (e.target === lb) lb.close(); });
+  }
 
   /* ---------- Quiz de demonstração ---------- */
   var qs = $$('#quiz .q'), qi = 0, score = 0;
