@@ -697,6 +697,23 @@ img.mini-book{width:66px;height:auto;padding:0;border-radius:2px 6px 6px 2px}
 .excl-note{display:flex;gap:10px;align-items:flex-start;text-align:left;background:var(--yellow-100);border:1px dashed #E2B53A;border-radius:14px;padding:12px 14px;margin:0 0 22px;font-size:.9rem;color:var(--ink)}
 .excl-note .ico{width:20px;height:20px;color:#B07D00;margin-top:1px}
 @media (max-width:420px){.offer__mini h3{font-size:1.05rem}.offer__mini p{font-size:.8rem}.excl-seal{width:66px;height:66px;font-size:.52rem}}
+
+/* depoimento em vídeo */
+.vtesti{display:grid;gap:22px;justify-items:center;margin-top:26px}
+.vtesti__card{margin:0;width:100%;max-width:420px;aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:var(--blue-950);box-shadow:0 14px 34px -14px rgba(7,29,77,.35)}
+.vtesti__card video{display:block;width:100%;height:100%;object-fit:cover;background:var(--blue-950)}
+.vtesti__txt{text-align:center;max-width:440px;display:flex;flex-direction:column;align-items:center}
+.vtesti__stars{display:flex;gap:3px;color:#F5B400}
+.vtesti__stars .ico{width:22px;height:22px;fill:currentColor;stroke:currentColor}
+.vtesti__quote{margin:12px 0 10px;font-size:1.22rem;line-height:1.45;font-weight:700;color:var(--ink)}
+.vtesti__who{margin:0 0 20px;display:flex;flex-direction:column;gap:2px;font-size:.95rem;color:var(--muted,#5b6787)}
+.vtesti__who strong{color:var(--ink);font-size:1.05rem}
+@media (min-width:820px){
+  .vtesti{grid-template-columns:360px minmax(0,440px);justify-content:center;align-items:center;gap:56px}
+  .vtesti__card{max-width:360px}
+  .vtesti__txt{text-align:left;align-items:flex-start}
+  .vtesti__quote{font-size:1.45rem}
+}
 </style>
 </head>
 <body class="no-js">
@@ -957,6 +974,30 @@ img.mini-book{width:66px;height:auto;padding:0;border-radius:2px 6px 6px 2px}
       <div class="pack-total__now">Hoje recebes tudo por <strong>17 €</strong></div>
       <a href="https://pay.hotmart.com/S108811426M?off=1s3rb0dw&amp;bid=1796496438102" class="btn btn-cta btn-lg js-checkout">Quero o Ebook + App <svg class="ico"><use href="#i-arrow"/></svg></a>
       <div class="cta-note"><svg class="ico" style="width:16px;height:16px"><use href="#i-shield"/></svg> Pagamento único · Garantia de 7 dias</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 4b2. DEPOIMENTO EM VÍDEO ================= -->
+<section class="section" id="depoimento">
+  <div class="container">
+    <div class="center">
+      <span class="eyebrow reveal"><svg class="ico" style="width:18px;height:18px"><use href="#i-users"/></svg> Depoimento</span>
+      <h2 class="reveal">Quem já usou, recomenda</h2>
+    </div>
+    <div class="vtesti">
+      <figure class="vtesti__card reveal">
+        <video controls playsinline preload="metadata" poster="img/depoimento-gabriella.webp" width="720" height="1280" aria-label="Depoimento em vídeo da Gabriella">
+          <source src="video/depoimento-gabriella.mp4" type="video/mp4">
+          O teu navegador não reproduz vídeo. <a href="video/depoimento-gabriella.mp4">Descarregar o vídeo</a>.
+        </video>
+      </figure>
+      <div class="vtesti__txt reveal reveal-d1">
+        <div class="vtesti__stars" role="img" aria-label="5 de 5 estrelas"><svg class="ico"><use href="#i-star"/></svg><svg class="ico"><use href="#i-star"/></svg><svg class="ico"><use href="#i-star"/></svg><svg class="ico"><use href="#i-star"/></svg><svg class="ico"><use href="#i-star"/></svg></div>
+        <blockquote class="vtesti__quote">“O material é muito didático e dá para estudar aos pouquinhos, no tempo que eu tenho.”</blockquote>
+        <p class="vtesti__who"><strong>Gabriella</strong><span>Chumbou à primeira e estudou com o Carta à Primeira</span></p>
+        <a href="https://pay.hotmart.com/S108811426M?off=1s3rb0dw&amp;bid=1796496438102" class="btn btn-cta btn-lg js-checkout">Quero o Ebook + App <svg class="ico"><use href="#i-arrow"/></svg></a>
+      </div>
     </div>
   </div>
 </section>
