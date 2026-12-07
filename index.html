@@ -700,7 +700,7 @@ img.mini-book{width:66px;height:auto;padding:0;border-radius:2px 6px 6px 2px}
 
 /* depoimento em vídeo */
 .vtesti{display:grid;gap:22px;justify-items:center;margin-top:26px}
-.vtesti__card{margin:0;width:100%;max-width:420px;aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:var(--blue-950);box-shadow:0 14px 34px -14px rgba(7,29,77,.35)}
+.vtesti__card{margin:0;width:76%;max-width:270px;aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:var(--blue-950);box-shadow:0 14px 34px -14px rgba(7,29,77,.35)}
 .vtesti__card video{display:block;width:100%;height:100%;object-fit:cover;background:var(--blue-950)}
 .vtesti__txt{text-align:center;max-width:440px;display:flex;flex-direction:column;align-items:center}
 .vtesti__stars{display:flex;gap:3px;color:#F5B400}
@@ -710,7 +710,7 @@ img.mini-book{width:66px;height:auto;padding:0;border-radius:2px 6px 6px 2px}
 .vtesti__who strong{color:var(--ink);font-size:1.05rem}
 @media (min-width:820px){
   .vtesti{grid-template-columns:360px minmax(0,440px);justify-content:center;align-items:center;gap:56px}
-  .vtesti__card{max-width:360px}
+  .vtesti__card{width:100%;max-width:360px}
   .vtesti__txt{text-align:left;align-items:flex-start}
   .vtesti__quote{font-size:1.45rem}
 }
@@ -987,8 +987,8 @@ img.mini-book{width:66px;height:auto;padding:0;border-radius:2px 6px 6px 2px}
     </div>
     <div class="vtesti">
       <figure class="vtesti__card reveal">
-        <video controls playsinline preload="metadata" poster="img/depoimento-gabriella.webp" width="720" height="1280" aria-label="Depoimento em vídeo da Gabriella">
-          <source src="video/depoimento-gabriella.mp4" type="video/mp4">
+        <video controls playsinline preload="metadata" poster="img/depoimento-gabriella.webp?v=2" width="540" height="960" aria-label="Depoimento em vídeo da Gabriella">
+          <source src="video/depoimento-gabriella.mp4?v=2" type="video/mp4">
           O teu navegador não reproduz vídeo. <a href="video/depoimento-gabriella.mp4">Descarregar o vídeo</a>.
         </video>
       </figure>
@@ -1849,6 +1849,11 @@ var CONFIG = {
     ['#hero-cta', '#oferta', '#final-cta'].forEach(function(s){ so.observe($(s)); });
   }
 })();
+</script>
+<script>
+/* Depoimento: começa a carregar o vídeo quando a secção se aproxima do ecrã, para arrancar logo ao carregar no play */
+(function(){var v=document.querySelector('#depoimento video');if(!v||!('IntersectionObserver' in window))return;
+var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){if(v.paused&&!v.currentTime&&v.readyState<3){v.preload='auto';try{v.load()}catch(_){}}io.disconnect()}},{rootMargin:'600px 0px'});io.observe(v)})();
 </script>
 </body>
 </html>
